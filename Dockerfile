@@ -1,5 +1,5 @@
 # uv is pinned: update the tag on purpose, never use latest.
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /bin/uv
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
@@ -8,7 +8,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 RUN useradd --create-home app
 COPY --from=build /app /app
